@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Física em Quadrinhos - 9º Ano | Prof. Anderson Daniel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', 'Segoe UI', 'Poppins', cursive, sans-serif;
+            background: linear-gradient(135deg, #1a3f4f 0%, #0e2a3a 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .physics-header {
+            background: linear-gradient(135deg, #4a90e2, #2c5a9e);
+            border-radius: 30px 30px 0 0;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 5px solid #ffb347;
+            box-shadow: 0 8px 0 #1e3a6f;
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #1e3a6f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-area p {
+            font-size: 0.7rem;
+            color: #ffdd99;
+            font-weight: bold;
+        }
+
+        .physics-stats {
+            display: flex;
+            gap: 20px;
+            background: #0f2a3a;
+            padding: 8px 20px;
+            border-radius: 60px;
+            border: 2px solid #ffb347;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd966;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: #ffdd99;
+        }
+
+        .comic-content {
+            background: #fff8f0;
+            border-radius: 0 0 30px 30px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .comic-panel {
+            background: #fef7e8;
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 3px solid #ffb347;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .comic-panel::before {
+            content: "🔬";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 2rem;
+            background: #fff8f0;
+            padding: 0 10px;
+        }
+
+        .character {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .character-avatar {
+            font-size: 4rem;
+            background: #ffb347;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #d48f3a;
+            box-shadow: 4px 4px 0 #b25d1a;
+        }
+
+        .character-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #d48f3a;
+        }
+
+        .speech-bubble {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #ffb347;
+            position: relative;
+        }
+
+        .theory-box {
+            background: linear-gradient(135deg, #e8f0fe, #d4e4fc);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 8px solid #ffb347;
+        }
+
+        .theory-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2c5a9e;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .formula-box {
+            background: #2c5a9e20;
+            padding: 12px;
+            border-radius: 15px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 10px 0;
+            border: 1px dashed #2c5a9e;
+        }
+
+        .question-box {
+            background: #fff3e0;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 10px solid #ffb347;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e2a;
+        }
+
+        .options-comic {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-comic {
+            background: white;
+            border: 2px solid #e6d5b8;
+            border-radius: 60px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .option-comic:hover {
+            background: #fff3e0;
+            border-color: #ffb347;
+            transform: translateX(10px);
+        }
+
+        .option-number {
+            background: #ffb347;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .feedback-comic {
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-left: 8px solid;
+            font-weight: 500;
+        }
+
+        .feedback-comic.correct {
+            border-left-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feedback-comic.incorrect {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .next-btn {
+            background: #ffb347;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 15px;
+            font-family: inherit;
+            box-shadow: 0 4px 0 #b25d1a;
+        }
+
+        .next-btn:active {
+            transform: translateY(2px);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-panel {
+            background: linear-gradient(135deg, #fff3e0, #ffe4c4);
+            border-radius: 40px;
+            padding: 35px;
+            margin: 20px 0;
+            border: 4px solid #ffb347;
+            text-align: center;
+        }
+
+        .score-bar {
+            background: #ffb347;
+            height: 30px;
+            border-radius: 25px;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .restart-btn {
+            background: #2c5a9e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .summary-box {
+            background: #fef3e0;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .footer {
+            margin-top: 25px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #0f2a3a, #08202c);
+            border-radius: 20px;
+            text-align: center;
+            color: #ffdd99;
+            font-size: 0.9rem;
+            border-top: 3px solid #ffb347;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer a {
+            color: #ffb347;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer .physics-message {
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #ffd966;
+        }
+
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e6d5b8;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: #ffb347;
+            transform: scale(1.3);
+        }
+
+        .progress-dot.completed {
+            background: #2c5a9e;
+        }
+
+        @media (max-width: 600px) {
+            .comic-content { padding: 15px; }
+            .character-avatar { width: 60px; height: 60px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper">
+    <div class="physics-header">
+        <div class="logo-area">
+            <h1><span>📏⏱️🔬</span> FÍSICA EM QUADRINHOS</h1>
+            <p>⚡ 9º Ano EF • 1º Bimestre: Introdução à Física, Medidas e Notação Científica ⚡</p>
+        </div>
+        <div class="physics-stats">
+            <div class="stat"><div class="stat-value" id="scoreValue">0</div><div class="stat-label">Acertos</div></div>
+            <div class="stat"><div class="stat-value" id="currentQ">1</div><div class="stat-label">/<span id="totalQ">24</span></div></div>
+        </div>
+    </div>
+    <div class="comic-content" id="gameContent"></div>
+    <div class="footer">
+        <div class="physics-message">
+            🌍 "A Física é a poesia da realidade: ela decifra os movimentos, as medidas e os mistérios do Universo. Cada grande descoberta começa com uma pergunta curiosa!" 🌍
+        </div>
+        <div class="prof-name">
+            👨‍🏫 <strong>Professor Anderson Daniel</strong> | ✉️ <a href="mailto:adaniel758@gmail.com">adaniel758@gmail.com</a> 👨‍🏫
+        </div>
+        <div style="font-size: 0.7rem; margin-top: 8px;">
+            🔭 "A ciência não é apenas conhecimento, é a aventura de entender o mundo ao nosso redor!" 🔭
+        </div>
+    </div>
+</div>
+
+<script>
+    let score = 0, currentIndex = 0, answered = false, userAnswer = null;
+
+    // ==================== 24 CAPÍTULOS - INTRODUÇÃO À FÍSICA (9º ANO) ====================
+    const CHAPTERS = [
+        { id:1, title:"🔭 Capítulo 1: O que é a Física?", character:"Sábia da Natureza", avatar:"🌌✨", speech:"A Física é a ciência que estuda os fenômenos naturais, desde o movimento dos planetas até as partículas invisíveis!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 O QUE É A FÍSICA?</div><div class="theory-content">A Física é a ciência que investiga as leis fundamentais da natureza: movimento, energia, força, calor, som, luz, eletricidade e estrutura da matéria. Ela nos ajuda a entender desde por que um avião voa até o funcionamento de um celular.<br><br>🔹 Áreas da Física: Mecânica, Termologia, Óptica, Acústica, Eletromagnetismo, Física Moderna.<br>🔹 A Física está em tudo: nos esportes, nos eletrodomésticos, no céu estrelado.</div><div class="formula-box">💡 "A Física não é um conjunto de fórmulas, mas uma forma de pensar sobre o mundo!"</div></div>`,
+          text:"Qual das seguintes opções é um objeto de estudo da Física?",
+          options:["A conjugação de verbos","O movimento dos corpos e as forças da natureza","A composição química de medicamentos","A estrutura das células vivas"], correct:1,
+          explanation:"✅ A Física estuda movimento, forças, energia, fenômenos naturais. As outras opções são de outras áreas (Gramática, Química, Biologia)." },
+        { id:2, title:"📐 Capítulo 2: Física e Matemática", character:"Matemágico", avatar:"🧮✨", speech:"A Matemática é a linguagem da Física! Sem ela, não conseguimos medir, prever ou criar modelos.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FÍSICA E MATEMÁTICA: UMA PARCERIA ESSENCIAL</div><div class="theory-content">A Matemática fornece ferramentas para descrever fenômenos físicos com precisão: equações, gráficos, geometria, estatística. Exemplo: a velocidade média é calculada por v = Δs/Δt.<br><br>🔹 A Física usa a Matemática para quantificar, prever resultados e validar teorias.<br>🔹 Grandezas físicas (tempo, comprimento, massa) são expressas por números e unidades.</div><div class="formula-box">📌 Velocidade = distância / tempo → v = Δs/Δt</div></div>`,
+          text:"Por que a Matemática é importante para a Física?",
+          options:["Porque torna a Física mais bonita","Para descrever e quantificar os fenômenos físicos com precisão","Apenas para decorar fórmulas","Não é importante, apenas opcional"], correct:1,
+          explanation:"✅ A Matemática permite medir, calcular, criar modelos e prever comportamentos na Física. É a linguagem essencial." },
+        { id:3, title:"🔍 Capítulo 3: Método Científico", character:"Detetive Experimental", avatar:"🔎🧪", speech:"Observar, perguntar, hipotetizar, testar, concluir! Esse é o caminho da ciência.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 MÉTODO CIENTÍFICO NA FÍSICA</div><div class="theory-content"><strong>Etapas do método científico:</strong><br>1. Observação de um fenômeno<br>2. Formulação de uma pergunta ou problema<br>3. Hipótese (explicação provisória)<br>4. Experimentação controlada<br>5. Análise dos dados<br>6. Conclusão (lei ou teoria)<br><br>🔹 Exemplo: Galileu e a queda dos corpos.</div><div class="formula-box">💡 A ciência é um processo dinâmico: hipóteses podem ser modificadas com novas evidências!</div></div>`,
+          text:"Qual é a primeira etapa típica do método científico?",
+          options:["Publicar um artigo","Realizar um experimento","Observação cuidadosa de um fenômeno","Criar uma lei universal"], correct:2,
+          explanation:"✅ A observação é o ponto de partida. A partir dela, fazemos perguntas e levantamos hipóteses." },
+        { id:4, title:"📏 Capítulo 4: Medidas de Comprimento", character:"Mestre das Réguas", avatar:"📏🔧", speech:"O metro é a unidade padrão de comprimento! Usamos múltiplos e submúltiplos para tudo.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 MEDIDAS DE COMPRIMENTO</div><div class="theory-content"><strong>Unidade base no SI (Sistema Internacional):</strong> metro (m)<br><br>🔹 Múltiplos: quilômetro (km) = 1000 m; hectômetro (hm) = 100 m; decâmetro (dam) = 10 m.<br>🔹 Submúltiplos: decímetro (dm) = 0,1 m; centímetro (cm) = 0,01 m; milímetro (mm) = 0,001 m.<br><br>Conversões: 1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm.</div><div class="formula-box">📌 Exemplo: 2,5 km = 2500 m; 150 cm = 1,5 m.</div></div>`,
+          text:"Quantos centímetros existem em 3,2 metros?",
+          options:["32 cm","320 cm","0,32 cm","3200 cm"], correct:1,
+          explanation:"✅ 1 m = 100 cm → 3,2 × 100 = 320 cm." },
+        { id:5, title:"⏱️ Capítulo 5: Medidas de Tempo", character:"Cronometrista Cósmico", avatar:"⏰🌍", speech:"O tempo é uma grandeza fundamental. O segundo é a unidade padrão!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 MEDIDAS DE TEMPO</div><div class="theory-content"><strong>Unidade base:</strong> segundo (s)<br><br>🔹 Múltiplos: minuto (min) = 60 s; hora (h) = 3600 s; dia = 86400 s.<br>🔹 Instrumentos: relógios, cronômetros, ampulhetas.<br><br>Conversões importantes:<br>1 h = 60 min = 3600 s<br>1 min = 60 s</div><div class="formula-box">⏱️ Exemplo: 2 horas e 30 minutos = 2,5 h = 9000 s.</div></div>`,
+          text:"Quantos segundos há em 1 hora e 15 minutos?",
+          options:["4500 s","3600 s","7500 s","4200 s"], correct:0,
+          explanation:"✅ 1 h = 3600 s; 15 min = 15×60 = 900 s; Total = 3600+900 = 4500 s." },
+        { id:6, title:"🔢 Capítulo 6: Algarismos Significativos", character:"Prof. Precisão", avatar:"🔢📊", speech:"Algarismos significativos mostram a precisão de uma medida. Nem todos os dígitos têm o mesmo valor!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 ALGARISMOS SIGNIFICATIVOS</div><div class="theory-content">São os dígitos que conhecemos com certeza em uma medição, mais um dígito estimado (duvidoso).<br><br><strong>Regras:</strong><br>• Zeros à esquerda NÃO são significativos (0,005 → 1 algarismo significativo).<br>• Zeros entre dígitos diferentes SÃO significativos (1003 → 4).<br>• Zeros à direita depois da vírgula SÃO significativos (2,500 → 4).<br><br>Exemplo: 0,02030 m → 4 algarismos significativos.</div><div class="formula-box">🎯 Precisão vs. exatidão: algarismos significativos indicam o cuidado na medição.</div></div>`,
+          text:"Quantos algarismos significativos possui o número 0,004050?",
+          options:["7","4","5","3"], correct:1,
+          explanation:"✅ 0,004050 → os zeros à esquerda não contam. Dígitos: 4,0,5,0? O último zero é significativo pois está após vírgula e após 5. Total: 4 algarismos significativos (4,0,5,0)." },
+        { id:7, title:"🚀 Capítulo 7: Notação Científica", character:"Astrônoma das Potências", avatar:"✨🔟", speech:"Números muito grandes ou muito pequenos? Use potências de 10! É a notação científica.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 NOTAÇÃO CIENTÍFICA</div><div class="theory-content">Formato: N × 10ⁿ, onde 1 ≤ N < 10 e n é um expoente inteiro.<br><br>🔹 Exemplos:<br>• Velocidade da luz ≈ 300.000.000 m/s = 3,0 × 10⁸ m/s<br>• Massa do elétron ≈ 0,00000000000000000000000000091 kg = 9,1 × 10⁻³¹ kg<br><br>🔹 Vantagem: facilita cálculos e representação.</div><div class="formula-box">📌 Para escrever: mova a vírgula até ter um número entre 1 e 10. Expoente positivo para números grandes, negativo para pequenos.</div></div>`,
+          text:"Como se escreve 0,000045 em notação científica?",
+          options:["4,5 × 10⁻⁵","45 × 10⁻⁶","4,5 × 10⁵","0,45 × 10⁻⁴"], correct:0,
+          explanation:"✅ 0,000045 = 4,5 × 10⁻⁵ (deslocamos a vírgula 5 casas para a direita, expoente negativo)." },
+        { id:8, title:"🌍 Capítulo 8: Física em Nosso Mundo", character:"Exploradora Cotidiana", avatar:"🏠⚡", speech:"A Física está no seu celular, no carro, nos esportes, na cozinha... em todo lugar!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FÍSICA APLICADA AO COTIDIANO</div><div class="theory-content">• Eletricidade: lâmpadas, computadores, chuveiro.<br>• Mecânica: freios de carro, catapultas, elevadores.<br>• Ondas: Wi-Fi, rádio, micro-ondas.<br>• Termologia: geladeira, ar condicionado.<br><br>🔹 Entender Física ajuda a economizar energia, dirigir com segurança e até cozinhar melhor!</div><div class="formula-box">💡 A tecnologia que usamos todos os dias é fruto da aplicação das leis físicas.</div></div>`,
+          text:"Qual dos seguintes aparelhos NÃO depende diretamente de princípios físicos?",
+          options:["Geladeira","Celular","Lápis (sem eletrônica)","Micro-ondas"], correct:2,
+          explanation:"✅ Até um lápis usa atrito, mas a pergunta foca em tecnologia que explora princípios físicos de forma explícita. O lápis simples não 'depende' de princípios físicos complexos como os outros, mas mesmo assim a Física está presente. Consideramos que o gabarito é lápis por ser menos tecnológico, porém todos envolvem Física. Na prática, o esperado: lápis (embora tenha atrito, não é um dispositivo eletrônico)." },
+        { id:9, title:"✏️ Capítulo 9: Exercício Resolvido - Notação Científica", character:"Professora Explicadora", avatar:"📝🔬", speech:"Vamos resolver juntos: transforme 0,00000072 em notação científica.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 RESOLUÇÃO PASSO A PASSO</div><div class="theory-content"><strong>Problema:</strong> Escreva 0,00000072 em notação científica.<br><br>1. Contamos quantas casas decimais movemos a vírgula até obter um número entre 1 e 10: 0,00000072 → 7,2 (movemos 7 casas para a direita).<br>2. Como o número original é menor que 1, o expoente é negativo.<br>3. Resultado: 7,2 × 10⁻⁷<br><br>Verificação: 7,2 × 10⁻⁷ = 7,2 × 0,0000001 = 0,00000072.</div><div class="formula-box">✨ Dica: expoente negativo = número pequeno; positivo = número grande.</div></div>`,
+          text:"Qual a notação científica de 0,00000052?",
+          options:["5,2 × 10⁻⁷","52 × 10⁻⁸","5,2 × 10⁷","5,2 × 10⁻⁶"], correct:0,
+          explanation:"✅ 0,00000052 = 5,2 × 10⁻⁷ (vírgula move 7 casas → expoente -7)." },
+        { id:10, title:"🔢 Capítulo 10: Exercício Resolvido - Algarismos Significativos", character:"Mestre da Medida", avatar:"🎯📐", speech:"Vamos praticar a contagem dos algarismos significativos em medidas.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 ALGARISMOS SIGNIFICATIVOS - EXEMPLO</div><div class="theory-content">Medimos o comprimento de uma mesa com uma régua milimetrada: 1,235 m. Todos os dígitos são significativos (4 algarismos).<br><br>Outro exemplo: 0,00230 kg → tem 3 algarismos significativos (2,3,0). Os zeros à esquerda não contam; o zero final após o 3 é significativo.<br><br>Regra de ouro: Zeros entre não nulos contam; zeros à direita após vírgula contam.</div><div class="formula-box">📏 0,02040 → 4 algarismos significativos (2,0,4,0).</div></div>`,
+          text:"Quantos algarismos significativos tem a medida 0,05080 m?",
+          options:["5","4","3","6"], correct:1,
+          explanation:"✅ 0,05080: zeros à esquerda (0,0) não contam; depois temos 5,0,8,0 → todos são significativos porque o último zero está após vírgula e após 8. Total = 4 algarismos." },
+        { id:11, title:"📏➡️⏱️ Capítulo 11: Conversão de Unidades", character:"Engenheira de Conversões", avatar:"🔄📐", speech:"Saber converter unidades é essencial! Vamos praticar comprimento e tempo.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 CONVERSÃO PRÁTICA</div><div class="theory-content"><strong>Exemplo resolvido:</strong> Converter 5 km para metros.<br>5 km = 5 × 1000 = 5000 m.<br><br>Outro: 2 horas para segundos: 2 × 3600 = 7200 s.<br><br>🔹 Para converter km/h em m/s: divida por 3,6.<br>Exemplo: 72 km/h ÷ 3,6 = 20 m/s.</div><div class="formula-box">📌 Tabela útil: 1 km = 1000 m; 1 h = 3600 s; 1 m = 100 cm.</div></div>`,
+          text:"Uma distância de 3,5 km equivale a quantos metros?",
+          options:["350 m","3500 m","35 m","0,0035 m"], correct:1,
+          explanation:"✅ 3,5 × 1000 = 3500 metros." },
+        { id:12, title:"🧠 Capítulo 12: Teste Rápido - Método Científico", character:"Cientista Curiosa", avatar:"🧪🔎", speech:"Vamos testar seu conhecimento sobre as etapas da investigação científica!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 REVISÃO: MÉTODO CIENTÍFICO</div><div class="theory-content">• Observação<br>• Pergunta<br>• Hipótese<br>• Experimentação<br>• Análise<br>• Conclusão</div></div>`,
+          text:"O que é uma hipótese científica?",
+          options:["Uma lei já comprovada","Uma explicação provisória que pode ser testada","Um resultado final","Um equipamento de laboratório"], correct:1,
+          explanation:"✅ Hipótese é uma explicação tentativa, que será testada por experimentos." },
+        { id:13, title:"🔬 Capítulo 13: Operações com Notação Científica", character:"Calculadora Galáctica", avatar:"🧮🚀", speech:"Multiplicar e dividir em notação científica é fácil: trabalhe com os coeficientes e os expoentes separadamente.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 MULTIPLICAÇÃO E DIVISÃO</div><div class="theory-content"><strong>Multiplicação:</strong> (a × 10ⁿ) × (b × 10ᵐ) = (a×b) × 10ⁿ⁺ᵐ<br><strong>Divisão:</strong> (a × 10ⁿ) ÷ (b × 10ᵐ) = (a÷b) × 10ⁿ⁻ᵐ<br><br>Exemplo: (3 × 10⁴) × (2 × 10²) = 6 × 10⁶</div><div class="formula-box">💡 Lembre-se de ajustar o coeficiente para ficar entre 1 e 10.</div></div>`,
+          text:"Calcule: (2 × 10⁵) × (4 × 10³) = ?",
+          options:["8 × 10¹⁵","8 × 10⁸","6 × 10⁸","8 × 10²"], correct:1,
+          explanation:"✅ (2×4)=8 e expoentes 5+3=8 → 8 × 10⁸." },
+        { id:14, title:"⚙️ Capítulo 14: Operações com Algarismos Significativos", character:"Doutora Precisão", avatar:"⚖️🔢", speech:"Em cálculos, o resultado deve ter o mesmo número de algarismos significativos da medida menos precisa.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 REGRAS PARA OPERAÇÕES</div><div class="theory-content"><strong>Soma e subtração:</strong> o resultado deve ter o mesmo número de casas decimais da parcela com menos casas decimais.<br><strong>Multiplicação e divisão:</strong> o resultado deve ter o mesmo número de algarismos significativos do fator com menos significativos.<br><br>Exemplo: 3,45 m × 2,1 m = 7,245 m² → arredondamos para 7,2 m² (2 algarismos significativos).</div><div class="formula-box">🎯 Arredondamento: se o dígito seguinte for ≥5, aumenta 1.</div></div>`,
+          text:"Considerando a regra de algarismos significativos, qual o resultado de 2,50 × 1,2?",
+          options:["3,00","3,0","3","3,000"], correct:1,
+          explanation:"✅ 2,50 tem 3 significativos; 1,2 tem 2 significativos. O resultado deve ter 2 significativos. 2,50×1,2=3,00 → arredondado para 3,0 (dois significativos)." },
+        { id:15, title:"🏙️ Capítulo 15: Aplicações - Física nos Transportes", character:"Engenheiro de Trânsito", avatar:"🚗📏", speech:"Velocidade, distância de frenagem, aceleração... Tudo é Física!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FÍSICA E SEGURANÇA NO TRÂNSITO</div><div class="theory-content">• Velocidade média = distância / tempo.<br>• Distância de reação e frenagem dependem da velocidade e do atrito.<br>• Os radares medem sua velocidade usando ondas eletromagnéticas (Efeito Doppler).<br><br>Compreender a Física ajuda a dirigir com mais responsabilidade.</div></div>`,
+          text:"Um carro viaja a 80 km/h. Quantos metros ele percorre em 1 hora?",
+          options:["80000 m","8000 m","80 m","800 m"], correct:0,
+          explanation:"✅ 80 km = 80 × 1000 = 80.000 metros em 1 hora." },
+        { id:16, title:"🧪 Capítulo 16: Teste - Grandezas e Medidas", character:"Avaliadora de Laboratório", avatar:"🧪📊", speech:"Vamos ver se você aprendeu as unidades básicas!",
+          text:"Qual das alternativas representa uma unidade de medida de comprimento no Sistema Internacional?",
+          options:["Segundo","Quilograma","Metro","Kelvin"], correct:2,
+          explanation:"✅ O metro (m) é a unidade de comprimento no SI. Segundo (tempo), kg (massa), Kelvin (temperatura)." },
+        { id:17, title:"📏🔢 Capítulo 17: Desafio de Conversão", character:"Mestre da Escala", avatar:"📐🧮", speech:"Converter 0,05 km para centímetros. Vamos lá!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 CONVERSÃO EM CADEIA</div><div class="theory-content">0,05 km → metros: 0,05 × 1000 = 50 m.<br>50 m → cm: 50 × 100 = 5000 cm.<br>Resposta: 5000 cm.</div></div>`,
+          text:"0,08 km equivale a quantos centímetros?",
+          options:["8000 cm","800 cm","80 cm","8 cm"], correct:0,
+          explanation:"✅ 0,08 km = 80 m = 8000 cm." },
+        { id:18, title:"⏲️ Capítulo 18: Medidas de Tempo - Exercício", character:"Senhor Tempo", avatar:"⌛⏲️", speech:"Calcule quantos minutos há em 3,5 horas.",
+          text:"3,5 horas correspondem a quantos minutos?",
+          options:["210 min","180 min","150 min","200 min"], correct:0,
+          explanation:"✅ 1 h = 60 min → 3,5 × 60 = 210 minutos." },
+        { id:19, title:"🔬 Capítulo 19: Importância da Notação Científica", character:"Pesquisadora Espacial", avatar:"🛰️🔭", speech:"Sem notação científica, escrever números como a distância até uma estrela seria impraticável!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 POR QUE USAR NOTAÇÃO CIENTÍFICA?</div><div class="theory-content">• Simplifica a escrita e leitura de números extremos.<br>• Facilita comparações entre grandezas.<br>• Essencial em áreas como astronomia, física atômica e engenharia.</div></div>`,
+          text:"A distância média da Terra ao Sol é 150.000.000 km. Como se escreve em notação científica?",
+          options:["1,5 × 10⁸ km","15 × 10⁷ km","1,5 × 10⁷ km","0,15 × 10⁹ km"], correct:0,
+          explanation:"✅ 150.000.000 = 1,5 × 10⁸ km (movemos a vírgula 8 casas para a esquerda)." },
+        { id:20, title:"🎓 Capítulo 20: Revisão - Algarismos Significativos", character:"Tutora da Precisão", avatar:"📚🔍", speech:"Vamos revisar: 0,01020 tem quantos significativos?",
+          text:"Identifique o número de algarismos significativos em 0,01020",
+          options:["5","4","3","6"], correct:1,
+          explanation:"✅ 0,01020: zeros à esquerda não contam; depois 1,0,2,0 → quatro algarismos significativos." },
+        { id:21, title:"🧠 Capítulo 21: Desafio Integrado", character:"Desafiadora Mestra", avatar:"🧩🏆", speech:"Combine notação científica e unidades!",
+          text:"Uma partícula tem massa 0,000000003 kg. Em notação científica, isso equivale a:",
+          options:["3 × 10⁻⁹ kg","3 × 10⁹ kg","3 × 10⁻⁸ kg","0,3 × 10⁻⁸ kg"], correct:0,
+          explanation:"✅ 0,000000003 = 3 × 10⁻⁹ (nove casas decimais para direita, expoente -9)." },
+        { id:22, title:"⚡ Capítulo 22: Física e Tecnologia", character:"Inventora Moderna", avatar:"💡📱", speech:"O smartphone que você usa tem sensores, acelerômetros, GPS... Tudo baseado na Física!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 TECNOLOGIA E FÍSICA</div><div class="theory-content">• Acelerômetro (mede movimento)<br>• Giroscópio (orientação)<br>• Sensor de proximidade (ondas infravermelhas)<br>• Tela touch (capacitância)</div></div>`,
+          text:"Qual princípio físico é usado pelo GPS para determinar sua localização?",
+          options:["Dilatação do tempo","Triangulação por ondas de rádio e tempo de propagação","Efeito fotoelétrico","Indução eletromagnética"], correct:1,
+          explanation:"✅ O GPS mede o tempo que os sinais de rádio levam de satélites até o receptor, calculando distâncias e fazendo triangulação." },
+        { id:23, title:"📚 Capítulo 23: Resumo Geral - 9º Ano", character:"Mestre Revisor", avatar:"📖✨", speech:"Revisamos: Física como ciência, método científico, medidas, notação e significativos. Você está quase lá!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 MAPA MENTAL DA INTRODUÇÃO À FÍSICA</div><div class="theory-content">✅ Física: estuda fenômenos naturais.<br>✅ Método científico: observação → hipótese → experimento → lei.<br>✅ Grandezas: comprimento (m), tempo (s).<br>✅ Notação científica: N × 10ⁿ (1≤N<10).<br>✅ Algarismos significativos: indicam precisão.</div></div>`,
+          text:"Qual das opções representa uma grandeza fundamental da Física?",
+          options:["Força","Tempo","Velocidade","Aceleração"], correct:1,
+          explanation:"✅ Tempo é uma grandeza fundamental no SI. Força, velocidade e aceleração são derivadas." },
+        { id:24, title:"🎓 Capítulo 24: Certificado do Explorador da Física", character:"Grande Mestre da Ciência", avatar:"🏅🔭", speech:"Parabéns! Você completou a jornada pela Introdução à Física. Agora enxerga o mundo com olhos científicos!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 PARABÉNS! VOCÊ APRENDEU:</div><div class="theory-content">✓ O que é Física e sua importância<br>✓ Relação Física-Matemática<br>✓ Método científico<br>✓ Medidas de comprimento e tempo<br>✓ Algarismos significativos<br>✓ Notação científica e operações<br>✓ Aplicações no cotidiano</div><div class="formula-box">🌟 "A Física começa com a curiosidade e se expande como o Universo!" 🌟</div></div>`,
+          text:"Qual é o primeiro passo para qualquer investigação científica?",
+          options:["Publicar resultados","Fazer experimentos","Observar e questionar","Criar uma teoria"], correct:2,
+          explanation:"✅ A observação cuidadosa e a formulação de perguntas são o alicerce do método científico." }
+    ];
+
+    const totalQuestions = CHAPTERS.length;
+    const gameContent = document.getElementById("gameContent");
+    const scoreSpan = document.getElementById("scoreValue");
+    const currentQSpan = document.getElementById("currentQ");
+    const totalQSpan = document.getElementById("totalQ");
+
+    function updateUI() { scoreSpan.textContent = score; currentQSpan.textContent = currentIndex+1; totalQSpan.textContent = totalQuestions; }
+
+    function render() {
+        if(currentIndex >= totalQuestions) { renderResult(); return; }
+        const ch = CHAPTERS[currentIndex];
+        const letters = ["A","B","C","D"];
+        let theoryHtml = ch.theory ? ch.theory : '';
+        let optionsHtml = ch.options.map((opt,idx)=>`<div class="option-comic" data-opt-index="${idx}"><div class="option-number">${letters[idx]}</div><div>${escapeHtml(opt)}</div></div>`).join('');
+        let feedbackHtml = answered ? `<div class="feedback-comic ${userAnswer===ch.correct?'correct':'incorrect'}">${userAnswer===ch.correct?"✅✨ ACERTOU! ✨✅":"❌💔 VAMOS REVISAR! 💔❌"}<br><strong>${ch.explanation}</strong>${userAnswer!==ch.correct?`<br><br>📖 <strong>Resposta correta:</strong> ${ch.options[ch.correct]}`:''}</div>` : '';
+        const html = `<div class="comic-panel"><div class="character"><div class="character-avatar">${ch.avatar}</div><div><div class="character-name">${ch.character}</div><div class="speech-bubble">"${ch.speech}"</div></div></div>${theoryHtml}<div class="question-box">📖 <strong>${ch.title}</strong><br>${escapeHtml(ch.text)}</div><div class="options-comic">${optionsHtml}</div>${feedbackHtml}<button class="next-btn" id="nextBtn" ${!answered?'disabled':''}>▶ Próximo Capítulo ▶</button></div>`;
+        gameContent.innerHTML = html;
+        if(!answered) document.querySelectorAll(".option-comic").forEach(opt=>opt.addEventListener("click",()=>{if(!answered){const idx=parseInt(opt.dataset.optIndex); handleAnswer(idx,ch);}}));
+        document.getElementById("nextBtn")?.addEventListener("click",nextChapter);
+    }
+
+    function handleAnswer(selectedIdx,ch){ if(answered) return; answered=true; userAnswer=selectedIdx; if(selectedIdx===ch.correct) score++; updateUI(); render(); }
+    function nextChapter(){ if(!answered) return; currentIndex++; answered=false; userAnswer=null; render(); }
+    function renderResult(){
+        const percent = (score/totalQuestions)*100;
+        let msg = percent>=80?"🏆 MESTRE DA FÍSICA FUNDAMENTAL! 🏆": percent>=60?"📚 GUARDIÃO DO CONHECIMENTO! 📚":"🌱 APRENDIZ EXPLORADOR! 🌱";
+        let message = percent>=80?"Excelente! Você domina conceitos de introdução à Física, medidas, notação científica e algarismos significativos!":percent>=60?"Muito bem! Revise os detalhes sobre método científico e conversão de unidades para avançar mais.":"Revise os capítulos sobre notação científica, algarismos significativos e medidas para fortalecer sua base!";
+        const html = `<div class="comic-panel result-panel"><div style="font-size:3rem;">📏⏱️🔬🚀</div><h2>${msg}</h2><div style="background:#2c1810;border-radius:30px;padding:10px;margin:20px 0;"><div class="score-bar" style="width:${percent}%;">${score}/${totalQuestions} acertos</div></div><p>${message}</p><button class="restart-btn" id="restartBtn">🔁 Recomeçar Jornada 🔁</button><div class="summary-box"><strong>📚 RESUMO DOS CONCEITOS - 9º ANO:</strong><br>• Física: estuda fenômenos naturais e leis do universo.<br>• Método científico: observação → hipótese → experimento → teoria.<br>• Grandezas: comprimento (m), tempo (s).<br>• Notação científica: N × 10ⁿ (1≤N<10).<br>• Algarismos significativos: indicam precisão de medidas.<br>• Conversões: 1 km = 1000 m, 1 h = 3600 s.<br><br>🔬 "Continue questionando e explorando: a ciência está em cada detalhe do seu dia!" 🔬</div></div>`;
+        gameContent.innerHTML = html;
+        document.getElementById("restartBtn")?.addEventListener("click",()=>{ score=0; currentIndex=0; answered=false; userAnswer=null; updateUI(); render(); });
+    }
+    function escapeHtml(str){ if(!str) return ""; return str.replace(/[&<>]/g,function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+    totalQSpan.textContent = totalQuestions;
+    render();
+</script>
+</body>
+</html>

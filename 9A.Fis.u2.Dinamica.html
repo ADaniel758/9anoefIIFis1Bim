@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Física em Quadrinhos - Dinâmica | Prof. Anderson Daniel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', 'Segoe UI', 'Poppins', cursive, sans-serif;
+            background: linear-gradient(135deg, #1a3f4f 0%, #0e2a3a 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .physics-header {
+            background: linear-gradient(135deg, #4a90e2, #2c5a9e);
+            border-radius: 30px 30px 0 0;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 5px solid #ffb347;
+            box-shadow: 0 8px 0 #1e3a6f;
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #1e3a6f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-area p {
+            font-size: 0.7rem;
+            color: #ffdd99;
+            font-weight: bold;
+        }
+
+        .physics-stats {
+            display: flex;
+            gap: 20px;
+            background: #0f2a3a;
+            padding: 8px 20px;
+            border-radius: 60px;
+            border: 2px solid #ffb347;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd966;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: #ffdd99;
+        }
+
+        .comic-content {
+            background: #fff8f0;
+            border-radius: 0 0 30px 30px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .comic-panel {
+            background: #fef7e8;
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 3px solid #ffb347;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .comic-panel::before {
+            content: "⚡";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 2rem;
+            background: #fff8f0;
+            padding: 0 10px;
+        }
+
+        .character {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .character-avatar {
+            font-size: 4rem;
+            background: #ffb347;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #d48f3a;
+            box-shadow: 4px 4px 0 #b25d1a;
+        }
+
+        .character-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #d48f3a;
+        }
+
+        .speech-bubble {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #ffb347;
+            position: relative;
+        }
+
+        .theory-box {
+            background: linear-gradient(135deg, #e8f0fe, #d4e4fc);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 8px solid #ffb347;
+        }
+
+        .theory-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2c5a9e;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .formula-box {
+            background: #2c5a9e20;
+            padding: 12px;
+            border-radius: 15px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 10px 0;
+            border: 1px dashed #2c5a9e;
+        }
+
+        .question-box {
+            background: #fff3e0;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 10px solid #ffb347;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e2a;
+        }
+
+        .options-comic {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-comic {
+            background: white;
+            border: 2px solid #e6d5b8;
+            border-radius: 60px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .option-comic:hover {
+            background: #fff3e0;
+            border-color: #ffb347;
+            transform: translateX(10px);
+        }
+
+        .option-number {
+            background: #ffb347;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .feedback-comic {
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-left: 8px solid;
+            font-weight: 500;
+        }
+
+        .feedback-comic.correct {
+            border-left-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feedback-comic.incorrect {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .next-btn {
+            background: #ffb347;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 15px;
+            font-family: inherit;
+            box-shadow: 0 4px 0 #b25d1a;
+        }
+
+        .next-btn:active {
+            transform: translateY(2px);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-panel {
+            background: linear-gradient(135deg, #fff3e0, #ffe4c4);
+            border-radius: 40px;
+            padding: 35px;
+            margin: 20px 0;
+            border: 4px solid #ffb347;
+            text-align: center;
+        }
+
+        .score-bar {
+            background: #ffb347;
+            height: 30px;
+            border-radius: 25px;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .restart-btn {
+            background: #2c5a9e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .summary-box {
+            background: #fef3e0;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .footer {
+            margin-top: 25px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #0f2a3a, #08202c);
+            border-radius: 20px;
+            text-align: center;
+            color: #ffdd99;
+            font-size: 0.9rem;
+            border-top: 3px solid #ffb347;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer a {
+            color: #ffb347;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer .physics-message {
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #ffd966;
+        }
+
+        @media (max-width: 600px) {
+            .comic-content { padding: 15px; }
+            .character-avatar { width: 60px; height: 60px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper">
+    <div class="physics-header">
+        <div class="logo-area">
+            <h1><span>⚡🔧📐</span> FÍSICA EM QUADRINHOS</h1>
+            <p>⚡ 9º Ano EF • 2º Bimestre: Dinâmica - Leis de Newton e Forças ⚡</p>
+        </div>
+        <div class="physics-stats">
+            <div class="stat"><div class="stat-value" id="scoreValue">0</div><div class="stat-label">Acertos</div></div>
+            <div class="stat"><div class="stat-value" id="currentQ">1</div><div class="stat-label">/<span id="totalQ">24</span></div></div>
+        </div>
+    </div>
+    <div class="comic-content" id="gameContent"></div>
+    <div class="footer">
+        <div class="physics-message">
+            🚀 "A Dinâmica explica por que as coisas se movem, param ou mudam de direção. Isaac Newton nos mostrou que o universo segue regras matemáticas incríveis!" 🚀
+        </div>
+        <div class="prof-name">
+            👨‍🏫 <strong>Professor Anderson Daniel</strong> | ✉️ <a href="mailto:adaniel758@gmail.com">adaniel758@gmail.com</a> 👨‍🏫
+        </div>
+        <div style="font-size: 0.7rem; margin-top: 8px;">
+            ⚡ "Para toda ação, há uma reação igual e oposta. Aprender Física também gera uma reação: mais curiosidade!" ⚡
+        </div>
+    </div>
+</div>
+
+<script>
+    let score = 0, currentIndex = 0, answered = false, userAnswer = null;
+
+    // ==================== 24 CAPÍTULOS - DINÂMICA (LEIS DE NEWTON E FORÇAS) ====================
+    const CHAPTERS = [
+        { id:1, title:"🍎 Capítulo 1: Primeira Lei de Newton (Inércia)", character:"Sir Isaac Newton", avatar:"🍎🧠", speech:"Um corpo em repouso tende a ficar em repouso, e um corpo em movimento tende a manter seu movimento, a menos que uma força atue sobre ele!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 PRIMEIRA LEI DE NEWTON - LEI DA INÉRCIA</div><div class="theory-content">Todo corpo permanece em seu estado de repouso ou de movimento retilíneo uniforme (velocidade constante) a menos que forças externas o obriguem a mudar esse estado.<br><br>🔹 Inércia: tendência natural dos corpos a resistirem a mudanças em seu estado de movimento.<br>🔹 Exemplos: Quando um ônibus freia, nosso corpo tende a continuar para frente (inércia).<br>🔹 Massa é a medida quantitativa da inércia.</div><div class="formula-box">💡 "Sem força resultante, a velocidade não se altera!"</div></div>`,
+          text:"Qual é o princípio da inércia, segundo a 1ª Lei de Newton?",
+          options:["A força é igual a massa vezes aceleração","Um corpo tende a manter seu estado de movimento ou repouso a menos que uma força atue","Para toda ação há uma reação","Força de atrito sempre se opõe ao movimento"], correct:1,
+          explanation:"✅ A 1ª Lei (Inércia): corpo mantém seu estado (repouso ou MRU) se resultante das forças for zero." },
+        { id:2, title:"🚀 Capítulo 2: Segunda Lei de Newton (F = m·a)", character:"Engenheira de Foguetes", avatar:"🚀📐", speech:"A força resultante sobre um corpo é igual ao produto de sua massa pela aceleração!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 SEGUNDA LEI DE NEWTON - PRINCÍPIO FUNDAMENTAL DA DINÂMICA</div><div class="theory-content"><strong>Fórmula:</strong> F_resultante = m · a<br>• F_resultante (N - newton)<br>• m (kg - quilograma)<br>• a (m/s² - aceleração)<br><br>🔹 A aceleração tem mesma direção e sentido da força resultante.<br>🔹 Quanto maior a massa, maior a força necessária para produzir certa aceleração.</div><div class="formula-box">📌 1 N = 1 kg · m/s²</div></div>`,
+          text:"Uma força de 20 N é aplicada a um corpo de 5 kg. Qual aceleração ele adquire?",
+          options:["4 m/s²","0,25 m/s²","100 m/s²","2 m/s²"], correct:0,
+          explanation:"✅ a = F/m = 20/5 = 4 m/s²." },
+        { id:3, title:"🤝 Capítulo 3: Terceira Lei de Newton (Ação e Reação)", character:"Mestra das Interações", avatar:"🤝⚡", speech:"Para toda ação, existe uma reação de mesma intensidade, mesma direção e sentidos opostos!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 TERCEIRA LEI - AÇÃO E REAÇÃO</div><div class="theory-content">Quando dois corpos interagem, as forças que eles exercem um sobre o outro são sempre iguais em módulo, opostas em direção e atuam em corpos diferentes.<br><br>🔹 Exemplos: Ao andar, empurramos o chão para trás, o chão nos empurra para frente.<br>🔹 Um foguete expulsa gases para baixo; os gases empurram o foguete para cima.</div><div class="formula-box">⚡ F_A→B = - F_B→A</div></div>`,
+          text:"Quando você empurra uma parede, a parede empurra você de volta. Isso ilustra qual lei?",
+          options:["Inércia","F = m·a","Ação e reação","Lei da gravitação"], correct:2,
+          explanation:"✅ Terceira Lei de Newton: ação e reação. As forças atuam em corpos diferentes." },
+        { id:4, title:"🧲 Capítulo 4: Força de Atrito - Conceitos", character:"Doutora Atrito", avatar:"🧲🛑", speech:"O atrito é uma força que se opõe ao movimento relativo entre superfícies! Sem ele, não conseguiríamos andar.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FORÇA DE ATRITO</div><div class="theory-content"><strong>Atrito cinético (dinâmico):</strong> ocorre quando há deslizamento. F_at = μ_c · N<br><strong>Atrito estático:</strong> impede o início do movimento. F_ate ≤ μ_e · N<br><br>🔹 μ = coeficiente de atrito (depende dos materiais).<br>🔹 N = força normal (perpendicular à superfície).<br>🔹 O atrito sempre se opõe ao movimento relativo.</div><div class="formula-box">📌 Atrito no ar e na água: resistência fluida, depende da forma e velocidade.</div></div>`,
+          text:"A força de atrito estático máxima que atua sobre um bloco de 10 kg (μe=0,4, g=10 m/s²) vale:",
+          options:["40 N","4 N","100 N","0 N"], correct:0,
+          explanation:"✅ N = m·g = 100 N. F_ate_max = μe·N = 0,4 × 100 = 40 N." },
+        { id:5, title:"🌊 Capítulo 5: Atrito com Ar e Água", character:"Piloto de Avião", avatar:"✈️💨", speech:"A resistência do ar e da água são formas de atrito fluido! Quanto maior a velocidade, maior a resistência.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 RESISTÊNCIA DO AR E DA ÁGUA</div><div class="theory-content">• Força de arrasto (ar/água) depende da densidade do fluido, área frontal, forma do objeto e velocidade.<br>• Para velocidades baixas: F_arrasto ∝ v.<br>• Para velocidades altas: F_arrasto ∝ v².<br>• Exemplos: Paraquedas aumenta área e a resistência do ar, reduzindo a velocidade terminal.</div><div class="formula-box">💧 Barcos e peixes têm formato hidrodinâmico para reduzir atrito com a água.</div></div>`,
+          text:"Por que os carros de corrida têm formato aerodinâmico?",
+          options:["Para aumentar o peso","Para reduzir a resistência do ar","Para aumentar o atrito","Para economizar combustível"], correct:1,
+          explanation:"✅ Forma aerodinâmica diminui a resistência do ar (atrito com o ar), aumentando velocidade e eficiência." },
+        { id:6, title:"🌀 Capítulo 6: Força Elástica (Lei de Hooke)", character:"Mestre das Molas", avatar:"🌀📏", speech:"Quando você estica ou comprime uma mola, ela exerce uma força restauradora proporcional à deformação!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FORÇA ELÁSTICA - LEI DE HOOKE</div><div class="theory-content"><strong>F_el = - k · x</strong><br>• k = constante elástica da mola (N/m)<br>• x = deformação (alongamento ou compressão)<br>• O sinal negativo indica força contrária à deformação.<br><br>🔹 Quanto maior k, mais rígida é a mola.<br>🔹 Exemplo: amortecedores, dinamômetros, estilingues.</div><div class="formula-box">📌 |F_el| = k · |x|</div></div>`,
+          text:"Uma mola de constante elástica 200 N/m é alongada em 0,1 m. Qual a intensidade da força elástica?",
+          options:["20 N","2000 N","2 N","0,5 N"], correct:0,
+          explanation:"✅ F = k·x = 200 × 0,1 = 20 N." },
+        { id:7, title:"📐 Capítulo 7: Força Normal e Equilíbrio", character:"Engenheira de Estruturas", avatar:"📐⚖️", speech:"A força normal é a reação da superfície, perpendicular ao contato. No equilíbrio, a resultante das forças é zero.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FORÇA NORMAL E EQUILÍBRIO</div><div class="theory-content"><strong>Força normal (N):</strong> surge do contato entre superfícies, sempre perpendicular à superfície.<br><br>🔹 Exemplo: bloco sobre mesa horizontal → N = Peso (se nenhuma outra força vertical).<br><br><strong>Equilíbrio estático:</strong> ΣF = 0 → repouso.<br><strong>Equilíbrio dinâmico:</strong> ΣF = 0 → MRU (velocidade constante).</div><div class="formula-box">⚖️ Condição de equilíbrio: força resultante nula e torque resultante nulo (para rotação).</div></div>`,
+          text:"Um livro de 2 kg está em repouso sobre uma mesa. Qual o valor da força normal (g=10 m/s²)?",
+          options:["2 N","20 N","0 N","10 N"], correct:1,
+          explanation:"✅ Peso = 2×10=20 N. Como está em equilíbrio, N = Peso = 20 N." },
+        { id:8, title:"⚖️ Capítulo 8: Equilíbrio de um Ponto Material", character:"Professor Equilíbrio", avatar:"⚖️🎓", speech:"Quando várias forças atuam sobre um corpo e ele está em equilíbrio, a resultante é nula.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 EQUILÍBRIO DE FORÇAS</div><div class="theory-content">Para um ponto material em equilíbrio: ΣF_x = 0 e ΣF_y = 0.<br><br>🔹 Exemplo: um objeto pendurado por duas cordas simétricas: as trações se equilibram com o peso.<br>🔹 Diagrama de corpo livre é essencial para resolver problemas.</div><div class="formula-box">💡 Forças concorrentes: a soma vetorial deve ser zero.</div></div>`,
+          text:"Uma caixa de 50 N está suspensa por uma corda ideal. Qual a tração na corda?",
+          options:["50 N","25 N","0 N","100 N"], correct:0,
+          explanation:"✅ Equilíbrio: T - P = 0 → T = P = 50 N." },
+        { id:9, title:"📝 Capítulo 9: Exercício Resolvido - 2ª Lei", character:"Resolvedora Expert", avatar:"✏️🧮", speech:"Vamos resolver: Um carro de 1000 kg acelera a 2 m/s². Qual a força resultante?",
+          theory:`<div class="theory-box"><div class="theory-title">📖 RESOLUÇÃO PASSO A PASSO</div><div class="theory-content"><strong>Problema:</strong> m = 1000 kg, a = 2 m/s².<br>F = m·a = 1000 × 2 = 2000 N.<br><br>Resposta: 2000 N.<br><br>🔹 Lembre-se: unidade de força é newton (N).</div></div>`,
+          text:"Qual a força necessária para acelerar um corpo de 5 kg a 3 m/s²?",
+          options:["15 N","1,67 N","8 N","0,6 N"], correct:0,
+          explanation:"✅ F = 5 × 3 = 15 N." },
+        { id:10, title:"🔁 Capítulo 10: Exercício - Ação e Reação", character:"Mestre das Interações", avatar:"🤜🤛", speech:"Identifique o par ação-reação!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 PAR AÇÃO-REAÇÃO</div><div class="theory-content">Exemplo: Um martelo bate em um prego. O martelo exerce força sobre o prego (ação); o prego exerce força igual e contrária sobre o martelo (reação). As forças nunca se anulam porque atuam em corpos diferentes.</div></div>`,
+          text:"Quando um cavalo puxa uma carroça, a força de reação à tração do cavalo na carroça atua em qual corpo?",
+          options:["Na carroça","No cavalo","No chão","No ar"], correct:1,
+          explanation:"✅ Ação: cavalo puxa carroça. Reação: carroça puxa cavalo (no cavalo)." },
+        { id:11, title:"🧲 Capítulo 11: Exercício - Atrito e Movimento", character:"Piloto de Trenó", avatar:"🛷❄️", speech:"Calcule a força de atrito e descubra se o bloco se move!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 EXERCÍCIO DE ATRITO</div><div class="theory-content">Bloco de 5 kg, μe=0,5, μc=0,3. Força aplicada horizontal = 20 N. g=10.<br>N = 5×10=50 N. Fat_max = 0,5×50=25 N. Como 20 < 25, o bloco não se move. Atrito estático = 20 N (igual à força aplicada).</div></div>`,
+          text:"Um bloco de 4 kg (μe=0,6) sobre superfície horizontal. Qual a força de atrito estático máxima? (g=10 m/s²)",
+          options:["24 N","40 N","6 N","4 N"], correct:0,
+          explanation:"✅ N = 40 N. Fat_max = 0,6 × 40 = 24 N." },
+        { id:12, title:"🌀 Capítulo 12: Exercício - Força Elástica", character:"Mestre das Molas", avatar:"🌀🔧", speech:"Uma mola é comprimida 5 cm. k = 400 N/m. Qual a força?",
+          theory:`<div class="theory-box"><div class="theory-title">📖 RESOLUÇÃO</div><div class="theory-content">x = 5 cm = 0,05 m.<br>F = k·x = 400 × 0,05 = 20 N.<br>A força elástica é restauradora, tenta voltar à posição original.</div></div>`,
+          text:"Uma mola (k=500 N/m) é esticada 0,2 m. Qual a intensidade da força elástica?",
+          options:["100 N","2500 N","10 N","0,4 N"], correct:0,
+          explanation:"✅ F = 500 × 0,2 = 100 N." },
+        { id:13, title:"🌊 Capítulo 13: Resistência do Ar - Velocidade Terminal", character:"Paraquedista Cientista", avatar:"🪂💨", speech:"Quando a resistência do ar iguala o peso, a velocidade se torna constante: velocidade terminal!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 VELOCIDADE TERMINAL</div><div class="theory-content">Durante uma queda livre, a força de arrasto aumenta com a velocidade. Quando F_arrasto = Peso, a aceleração zera e a velocidade se estabiliza (velocidade terminal).<br><br>🔹 Quanto maior a área frontal, menor a velocidade terminal (paraquedas).</div></div>`,
+          text:"O que acontece com a aceleração de um paraquedista quando ele abre o paraquedas?",
+          options:["Aumenta bruscamente","Diminui (fica negativa)","Permanece constante","Torna-se igual a g"], correct:1,
+          explanation:"✅ O paraquedas aumenta a resistência do ar, reduzindo a velocidade (desaceleração) até nova velocidade terminal menor." },
+        { id:14, title:"⚖️ Capítulo 14: Equilíbrio com Forças Inclinadas", character:"Engenheira de Cabos", avatar:"📐⚙️", speech:"Para equilibrar um objeto suspenso por duas cordas, as componentes das trações se equilibram com o peso.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 EQUILÍBRIO EM PLANO INCLINADO</div><div class="theory-content">Bloco em repouso sobre plano inclinado sem atrito: P_x = P·senθ, P_y = P·cosθ. A normal equilibra P_y, e se houver atrito estático, ele equilibra P_x.</div><div class="formula-box">📌 Plano inclinado: a aceleração (sem atrito) é g·senθ.</div></div>`,
+          text:"Num plano inclinado sem atrito, a aceleração de um bloco depende do ângulo θ. Qual a expressão?",
+          options:["g·senθ","g·cosθ","g·tgθ","g"], correct:0,
+          explanation:"✅ A componente do peso ao longo do plano é P·senθ, então a = g·senθ." },
+        { id:15, title:"🧪 Capítulo 15: Teste - Leis de Newton", character:"Avaliador Newtoniano", avatar:"🏆🍎", speech:"Vamos testar seus conhecimentos gerais sobre as três leis!",
+          text:"Um objeto está em Movimento Retilíneo Uniforme (MRU). Sobre ele, podemos afirmar que:",
+          options:["A força resultante é nula","A força resultante é diferente de zero","Sua aceleração é positiva","Sua velocidade é nula"], correct:0,
+          explanation:"✅ 1ª Lei: MRU ou repouso → Força resultante = 0." },
+        { id:16, title:"⚡ Capítulo 16: Aplicação - Freios e Atrito", character:"Engenheira de Segurança", avatar:"🚗🛑", speech:"A distância de frenagem depende do atrito entre pneus e asfalto e da velocidade inicial.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FRENAGEM E ATRITO</div><div class="theory-content">A força de atrito realiza trabalho negativo até parar o veículo. Maior atrito → menor distância de frenagem. Pneus carecas reduzem o atrito.</div></div>`,
+          text:"Qual fator NÃO influencia a força de atrito entre pneu e asfalto?",
+          options:["Peso do veículo","Tipo de pneu","Velocidade do veículo","Área de contato"], correct:2,
+          explanation:"✅ Atrito cinético depende da normal e do coeficiente, não da velocidade (modelo simples). A área de contato também não influencia significativamente no modelo clássico." },
+        { id:17, title:"🎯 Capítulo 17: Desafio - Segunda Lei", character:"Desafiador Master", avatar:"🎯📊", speech:"Um corpo de 2 kg varia sua velocidade de 10 m/s para 30 m/s em 4 s. Qual a força média?",
+          theory:`<div class="theory-box"><div class="theory-title">📖 RESOLUÇÃO</div><div class="theory-content">a = Δv/Δt = (30-10)/4 = 20/4 = 5 m/s².<br>F = m·a = 2×5 = 10 N.</div></div>`,
+          text:"Qual a força resultante média sobre o corpo?",
+          options:["10 N","5 N","40 N","2,5 N"], correct:0,
+          explanation:"✅ a = 5 m/s², F = 2×5 = 10 N." },
+        { id:18, title:"🤲 Capítulo 18: Terceira Lei - Exemplos do Dia a Dia", character:"Observador Cotidiano", avatar:"👟🚶", speech:"Quando nadamos, empurramos a água para trás; a água nos empurra para frente!",
+          text:"Para um foguete subir, ele expele gases para baixo. A força que impulsiona o foguete para cima é:",
+          options:["A reação dos gases sobre o foguete","A ação do foguete sobre os gases","A força da gravidade","O empuxo do ar"], correct:0,
+          explanation:"✅ Terceira lei: gases exercem força de reação sobre o foguete (para cima)." },
+        { id:19, title:"🧪 Capítulo 19: Exercício de Equilíbrio com Normal", character:"Prof. Equilíbrio", avatar:"⚖️📘", speech:"Bloco de 8 kg sobre mesa. Uma força vertical de 20 N puxa o bloco para cima. Qual a normal?",
+          theory:`<div class="theory-box"><div class="theory-title">📖 CÁLCULO DA NORMAL</div><div class="theory-content">Peso = 8×10=80 N para baixo. Força para cima = 20 N. Resultante vertical: N + 20 - 80 = 0 → N = 60 N.</div></div>`,
+          text:"Qual o valor da força normal?",
+          options:["60 N","80 N","100 N","20 N"], correct:0,
+          explanation:"✅ N = P - F_cima = 80 - 20 = 60 N." },
+        { id:20, title:"📊 Capítulo 20: Teste - Força Elástica e Atrito", character:"Avaliadora Dinâmica", avatar:"📈🔧", text:"Uma mola de constante 300 N/m é deformada 0,15 m. Qual a energia potencial elástica armazenada? (Questão conceitual sobre força)",
+          options:["45 N","22,5 J","45 J","2,25 N"], correct:0,
+          explanation:"✅ A força elástica é F = k·x = 300×0,15 = 45 N (módulo). A energia potencial é (1/2)kx², mas a questão pede força." },
+        { id:21, title:"🏎️ Capítulo 21: Dinâmica em Curvas", character:"Piloto de Corrida", avatar:"🏎️🔄", speech:"Em uma curva, a força centrípeta é fornecida pelo atrito! Sem atrito, o carro sai pela tangente.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FORÇA CENTRÍPETA</div><div class="theory-content">Em curvas planas, o atrito estático fornece a força centrípeta: F_at = m·v²/R. Para não derrapar: μ·m·g ≥ m·v²/R → μ·g ≥ v²/R.</div></div>`,
+          text:"Em uma curva plana, a força que age como resultante centrípeta é:",
+          options:["Força normal","Força peso","Força de atrito","Tração"], correct:2,
+          explanation:"✅ Atrito estático entre pneus e asfalto fornece a força centrípeta." },
+        { id:22, title:"📚 Capítulo 22: Revisão Geral - Dinâmica", character:"Mestre Revisor", avatar:"📖⚡", speech:"Vamos recapitular: Inércia, F=ma, Ação/Reação, Atrito, Elástica, Normal e Equilíbrio.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 MAPA MENTAL DA DINÂMICA</div><div class="theory-content">✅ 1ª Lei: Inércia → ΣF=0 → repouso ou MRU.<br>✅ 2ª Lei: F_res = m·a.<br>✅ 3ª Lei: Ação e Reação (pares em corpos diferentes).<br>✅ Atrito: F_at = μ·N.<br>✅ Elástica: F_el = k·x.<br>✅ Normal: perpendicular ao contato.<br>✅ Equilíbrio: ΣF = 0.</div></div>`,
+          text:"Qual a condição para um corpo estar em equilíbrio estático?",
+          options:["Velocidade constante não nula","Força resultante nula e repouso","Aceleração constante","Força resultante igual ao peso"], correct:1,
+          explanation:"✅ Equilíbrio estático: repouso e força resultante zero." },
+        { id:23, title:"🏆 Capítulo 23: Desafio Final - Leis de Newton", character:"Campeão da Dinâmica", avatar:"🏆⚡", text:"Um bloco de 5 kg está sujeito a duas forças horizontais: 30 N para a direita e 10 N para a esquerda. Qual a aceleração?",
+          options:["4 m/s² para direita","2 m/s² para esquerda","8 m/s²","0 m/s²"], correct:0,
+          explanation:"✅ F_res = 30 - 10 = 20 N para direita. a = 20/5 = 4 m/s²." },
+        { id:24, title:"🎓 Capítulo 24: Certificado do Mestre da Dinâmica", character:"Grande Mestre Newton", avatar:"🍎🏅", speech:"Parabéns! Você domina as Leis de Newton e as forças que regem o movimento!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 PARABÉNS! VOCÊ APRENDEU:</div><div class="theory-content">✓ Primeira Lei (Inércia)<br>✓ Segunda Lei (F = m·a)<br>✓ Terceira Lei (Ação e Reação)<br>✓ Força de atrito (sólido e fluidos)<br>✓ Força elástica (Lei de Hooke)<br>✓ Força normal e equilíbrio<br>✓ Exercícios resolvidos e testes<br><br>🔭 "A Dinâmica está em cada movimento do seu dia: ao caminhar, dirigir, jogar bola. Continue explorando!"</div><div class="formula-box">🌟 "A natureza e suas leis estavam ocultas na escuridão. Deus disse: 'Que Newton seja!' e tudo se iluminou." 🌟</div></div>`,
+          text:"Segundo a 3ª Lei de Newton, as forças de ação e reação:",
+          options:["Atuam no mesmo corpo","Atuam em corpos diferentes e se anulam","Atuam em corpos diferentes e não se anulam","Têm intensidades diferentes"], correct:2,
+          explanation:"✅ Ação e reação atuam em corpos diferentes, portanto não se cancelam." }
+    ];
+
+    const totalQuestions = CHAPTERS.length;
+    const gameContent = document.getElementById("gameContent");
+    const scoreSpan = document.getElementById("scoreValue");
+    const currentQSpan = document.getElementById("currentQ");
+    const totalQSpan = document.getElementById("totalQ");
+
+    function updateUI() { scoreSpan.textContent = score; currentQSpan.textContent = currentIndex+1; totalQSpan.textContent = totalQuestions; }
+
+    function render() {
+        if(currentIndex >= totalQuestions) { renderResult(); return; }
+        const ch = CHAPTERS[currentIndex];
+        const letters = ["A","B","C","D"];
+        let theoryHtml = ch.theory ? ch.theory : '';
+        let optionsHtml = ch.options.map((opt,idx)=>`<div class="option-comic" data-opt-index="${idx}"><div class="option-number">${letters[idx]}</div><div>${escapeHtml(opt)}</div></div>`).join('');
+        let feedbackHtml = answered ? `<div class="feedback-comic ${userAnswer===ch.correct?'correct':'incorrect'}">${userAnswer===ch.correct?"✅✨ ACERTOU! ✨✅":"❌💔 VAMOS REVISAR! 💔❌"}<br><strong>${ch.explanation}</strong>${userAnswer!==ch.correct?`<br><br>📖 <strong>Resposta correta:</strong> ${ch.options[ch.correct]}`:''}</div>` : '';
+        const html = `<div class="comic-panel"><div class="character"><div class="character-avatar">${ch.avatar}</div><div><div class="character-name">${ch.character}</div><div class="speech-bubble">"${ch.speech}"</div></div></div>${theoryHtml}<div class="question-box">📖 <strong>${ch.title}</strong><br>${escapeHtml(ch.text)}</div><div class="options-comic">${optionsHtml}</div>${feedbackHtml}<button class="next-btn" id="nextBtn" ${!answered?'disabled':''}>▶ Próximo Capítulo ▶</button></div>`;
+        gameContent.innerHTML = html;
+        if(!answered) document.querySelectorAll(".option-comic").forEach(opt=>opt.addEventListener("click",()=>{if(!answered){const idx=parseInt(opt.dataset.optIndex); handleAnswer(idx,ch);}}));
+        document.getElementById("nextBtn")?.addEventListener("click",nextChapter);
+    }
+
+    function handleAnswer(selectedIdx,ch){ if(answered) return; answered=true; userAnswer=selectedIdx; if(selectedIdx===ch.correct) score++; updateUI(); render(); }
+    function nextChapter(){ if(!answered) return; currentIndex++; answered=false; userAnswer=null; render(); }
+    function renderResult(){
+        const percent = (score/totalQuestions)*100;
+        let msg = percent>=80?"🏆 MESTRE DA DINÂMICA! 🏆": percent>=60?"📚 GUARDIÃO DO MOVIMENTO! 📚":"🌱 APRENDIZ DE NEWTON! 🌱";
+        let message = percent>=80?"Excelente! Você domina as Leis de Newton, atrito, força elástica e equilíbrio!":percent>=60?"Muito bem! Revise os conceitos de ação-reação e atrito para avançar mais.":"Revise os capítulos sobre as leis, cálculos de força e atrito para consolidar.";
+        const html = `<div class="comic-panel result-panel"><div style="font-size:3rem;">⚡🍎🔧📐</div><h2>${msg}</h2><div style="background:#2c1810;border-radius:30px;padding:10px;margin:20px 0;"><div class="score-bar" style="width:${percent}%;">${score}/${totalQuestions} acertos</div></div><p>${message}</p><button class="restart-btn" id="restartBtn">🚀 Recomeçar Jornada 🚀</button><div class="summary-box"><strong>📚 RESUMO DA DINÂMICA - 9º ANO:</strong><br>• 1ª Lei: Inércia (resistência à mudança de movimento).<br>• 2ª Lei: F_resultante = m·a.<br>• 3ª Lei: Ação e reação (pares em corpos diferentes).<br>• Atrito: F_at = μ·N (estático e cinético).<br>• Força elástica: F_el = k·x (Lei de Hooke).<br>• Força normal: reação perpendicular ao contato.<br>• Equilíbrio: ΣF = 0 → repouso ou MRU.<br><br>🔬 "A Física é a base para entender desde um simples empurrão até o lançamento de foguetes!" 🔬</div></div>`;
+        gameContent.innerHTML = html;
+        document.getElementById("restartBtn")?.addEventListener("click",()=>{ score=0; currentIndex=0; answered=false; userAnswer=null; updateUI(); render(); });
+    }
+    function escapeHtml(str){ if(!str) return ""; return str.replace(/[&<>]/g,function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+    totalQSpan.textContent = totalQuestions;
+    render();
+</script>
+</body>
+</html>

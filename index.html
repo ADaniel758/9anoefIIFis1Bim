@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Física em Quadrinhos - 9º Ano EFII | Prof. Anderson Daniel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', 'Segoe UI', 'Poppins', cursive, sans-serif;
+            background: linear-gradient(135deg, #1a3f4f 0%, #0e2a3a 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho principal */
+        .hero {
+            background: linear-gradient(135deg, #4a90e2, #2c5a9e);
+            border-radius: 50px;
+            padding: 30px 25px;
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 6px solid #ffb347;
+            box-shadow: 0 12px 0 #1e3a6f;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            color: #fff;
+            text-shadow: 3px 3px 0 #1e3a6f;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #ffdd99;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .hero-badge {
+            background: #ffb347;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 60px;
+            color: #1e3a6f;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Grid de cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: #fff8f0;
+            border-radius: 40px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 3px solid #ffb347;
+            box-shadow: 10px 12px 0 rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 15px 18px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #ffb347, #ff9f2e);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid #d48f3a;
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            background: white;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border: 3px solid #d48f3a;
+            box-shadow: 0 5px 0 #b25d1a;
+        }
+
+        .card-header h2 {
+            color: #1e3a6f;
+            font-size: 1.7rem;
+            text-shadow: 1px 1px 0 #ffe0b5;
+        }
+
+        .card-header .bimestre {
+            background: #2c5a9e;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .card-body p {
+            color: #2c3e2a;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .topic-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .topic-list li {
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #2c5a9e;
+            font-weight: 500;
+        }
+
+        .topic-list li::before {
+            content: "⚡";
+            color: #ffb347;
+        }
+
+        .btn-jogar {
+            background: #ffb347;
+            color: #1e3a6f;
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 15px;
+            font-family: inherit;
+            box-shadow: 0 5px 0 #b25d1a;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-jogar:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b25d1a;
+        }
+
+        .btn-jogar:hover {
+            background: #ffaa33;
+            transform: translateY(-2px);
+        }
+
+        /* Rodapé */
+        .footer {
+            margin-top: 40px;
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #0f2a3a, #08202c);
+            border-radius: 30px;
+            text-align: center;
+            color: #ffdd99;
+            border-top: 4px solid #ffb347;
+        }
+
+        .footer .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #ffd966;
+        }
+
+        .footer .prof-name {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .footer a {
+            color: #ffb347;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 750px) {
+            .hero h1 { font-size: 1.6rem; }
+            .card-header h2 { font-size: 1.4rem; }
+            .cards-grid { gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>
+            <span>📚⚡🔬</span> FÍSICA EM QUADRINHOS
+        </h1>
+        <p>9º Ano do Ensino Fundamental II • 1º Bimestre</p>
+        <div class="hero-badge">
+            🌟 Aprenda Física com histórias, teorias e desafios! 🌟
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <!-- CARD 1: INTRODUÇÃO À FÍSICA -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">📏⏱️🔬</div>
+                <h2>Capítulo 1<br>Introdução à Física</h2>
+                <div class="bimestre">1º BIMESTRE • 24 CAPÍTULOS</div>
+            </div>
+            <div class="card-body">
+                <p>🌍 <strong>O que é a Física?</strong> Método científico, medidas, algarismos significativos e notação científica. Tudo em quadrinhos interativos!</p>
+                <ul class="topic-list">
+                    <li>O que é a Física e sua importância</li>
+                    <li>Física e Matemática • Método científico</li>
+                    <li>Medidas de comprimento e tempo</li>
+                    <li>Algarismos significativos</li>
+                    <li>Notação científica • Exercícios resolvidos</li>
+                </ul>
+                <a href="9A.Fis.u1.IntroduçaoaFisica.html" class="btn-jogar">🎮 INICIAR AVENTURA 🎮</a>
+            </div>
+        </div>
+
+        <!-- CARD 2: DINÂMICA -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">⚡🍎📐</div>
+                <h2>Capítulo 2<br>Dinâmica</h2>
+                <div class="bimestre">1º BIMESTRE • 24 CAPÍTULOS</div>
+            </div>
+            <div class="card-body">
+                <p>🚀 <strong>Leis de Newton e forças</strong> que explicam o movimento. Atrito, força elástica, normal, equilíbrio e muito mais!</p>
+                <ul class="topic-list">
+                    <li>1ª Lei de Newton (Inércia)</li>
+                    <li>2ª Lei de Newton (F = m·a)</li>
+                    <li>3ª Lei de Newton (Ação e Reação)</li>
+                    <li>Força de atrito (sólido, ar, água)</li>
+                    <li>Força elástica • Normal • Equilíbrio</li>
+                </ul>
+                <a href="9A.Fis.u2.Dinamica.html" class="btn-jogar">🎮 INICIAR AVENTURA 🎮</a>
+            </div>
+        </div>
+
+        <!-- CARD 3: HIDROSTÁTICA -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">💧🌊⚖️</div>
+                <h2>Capítulo 3<br>Hidrostática</h2>
+                <div class="bimestre">1º BIMESTRE • 24 CAPÍTULOS</div>
+            </div>
+            <div class="card-body">
+                <p>🌊 <strong>Fluidos, pressão e empuxo!</strong> Lei de Stevin, Princípio de Pascal, Torricelli e Arquimedes explicados em quadrinhos.</p>
+                <ul class="topic-list">
+                    <li>Massa específica e densidade</li>
+                    <li>Pressão em fluidos • Lei de Stevin</li>
+                    <li>Princípio de Pascal • Prensa hidráulica</li>
+                    <li>Pressão atmosférica • Experimento de Torricelli</li>
+                    <li>Empuxo • Princípio de Arquimedes</li>
+                </ul>
+                <a href="9A.Fis.u3.Hidrostática.html" class="btn-jogar">🎮 INICIAR AVENTURA 🎮</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="quote">
+            🌟 "A Física não é apenas fórmulas, é a aventura de entender o mundo ao nosso redor! Cada capítulo é um novo quadro dessa grande história." 🌟
+        </div>
+        <div class="prof-name">
+            👨‍🏫 <strong>Professor Anderson Daniel</strong> | ✉️ <a href="mailto:adaniel758@gmail.com">adaniel758@gmail.com</a> 👨‍🏫
+        </div>
+        <div style="font-size: 0.75rem; margin-top: 10px;">
+            🔭 9º Ano EFII • 1º Bimestre: Introdução à Física, Dinâmica e Hidrostática em quadrinhos interativos 🔭
+        </div>
+    </div>
+</div>
+</body>
+</html>
